@@ -1,0 +1,24 @@
+<div class="search-container">
+  <form class="search-bar" id="searchForm">
+    <input type="search" id="searchInput" placeholder="Buscar recetas por nombre o ingrediente..." 
+           aria-label="Buscar recetas" autocomplete="off">
+    <button type="submit" class="search-btn" aria-label="Buscar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+    <button type="button" id="clearBtn" class="clear-btn hidden" aria-label="Limpiar búsqueda">
+      ✕
+    </button>
+  </form>
+  
+  <div id="loadingIndicator" class="loading-indicator hidden">
+    <div class="spinner"></div>
+    <span>Buscando...</span>
+  </div>
+  
+  <div id="noResults" class="no-results hidden">
+    <p>No se encontraron recetas para "<span class="search-term"></span>"</p>
+  </div>
+</div>

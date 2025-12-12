@@ -1,0 +1,88 @@
+/* css/favorites.css */
+.favorites-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.page-title {
+  color: #1e293b;
+  margin-bottom: 10px;
+  font-size: 2.2rem;
+}
+
+.subtitle {
+  color: #64748b;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
+
+.empty-favorites {
+  text-align: center;
+  padding: 40px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin: 20px 0;
+  border: 1px solid #e9ecef;
+}
+
+.empty-favorites h2 {
+  color: #e74c3c;
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+}
+
+.loading-favorites {
+  text-align: center;
+  padding: 40px;
+}
+
+.loading-favorites .spinner {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 15px;
+}
+
+/* Controles para favoritos */
+.favorites-controls {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.clear-favorites {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.clear-favorites:hover {
+  background: #c0392b;
+}
+
+.favorites-count {
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+/* Responsive para favoritos */
+@media (max-width: 768px) {
+  .favorites-page {
+    padding: 15px;
+  }
+  
+  .page-title {
+    font-size: 1.8rem;
+  }
+  
+  .favorites-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Proyecto Recetas - Inicio</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/search.css">
+</head>
+<body>
+  <div id="injectedHeader"></div>
+
+  <main class="search-page">
+    <h1 class="page-title">Recetario</h1>
+    <p class="subtitle">Busca recetas por nombre o ingrediente usando la API de Spoonacular</p>
+    
+    <!-- Search bar -->
+    <div class="search-container">
+      <form class="search-bar" id="searchForm">
+        <div class="search-input-group">
+          <input type="search" id="searchInput" placeholder="Buscar recetas por nombre o ingrediente..." 
+                 aria-label="Buscar recetas" autocomplete="off">
+          <button type="button" id="clearBtn" class="clear-btn hidden" aria-label="Limpiar búsqueda">
+            ✕
+          </button>
+        </div>
+        <button type="submit" class="search-btn" aria-label="Buscar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </form>
+      
+      <div class="filters-container">
+        <div class="filter-group time-filter">
+          <label for="timeFilter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Tiempo máximo:</span>
+          </label>
+          <select id="timeFilter" class="filter-select">
+            <option value="">Cualquier tiempo</option>
+            <option value="1">Menos de 1 minuto</option>
+            <option value="5">Menos de 5 minutos</option>
+            <option value="10">Menos de 10 minutos</option>
+          </select>
+        </div>
+        <div class="filter-group diet-filter">
+          <label for="vegetarianFilter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M12 22s-5-4-5-9c0-3 2-6 5-6 3 0 5 3 5 6 0 5-5 9-5 9z"></path>
+            </svg>
+            <input type="checkbox" id="vegetarianFilter">
+            <span>Solo vegetarianas</span>
+          </label>
+        </div>
+      </div>
+      
+      <div class="ingredient-search">
+        <button id="ingredientSearchBtn" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M12 22s-5-4-5-9c0-3 2-6 5-6 3 0 5 3 5 6 0 5-5 9-5 9z"></path>
+            <path d="M12 8v1"></path>
+            <path d="M12 13v1"></path>
+          </svg>
+          Buscar por ingredientes que tengo
+        </button>
+        <div id="ingredientSearchContainer" class="ingredient-search-input hidden">
+          <input type="text" id="ingredientInput" placeholder="Ej: pollo, arroz, tomate" 
+                 aria-label="Ingresa ingredientes separados por comas">
+          <button id="findRecipesBtn" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M12 22s8.5-10 8.5-20c0-5.5-4.5-10-10-10S2 6.5 2 12c0 10 8.5 20 8.5 20z"></path>
+            </svg>
+            Encontrar recetas
+          </button>
+        </div>
+      </div>
+      
+      <div id="suggestionsContainer" class="suggestions-container"></div>
+    </div>
+    
+    <div id="searchHistory"></div>
+    
+    <div class="results-controls">
+      <div class="results-info">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <span class="count-highlight"><span id="resultsCount">0</span> resultados encontrados</span>
+      </div>
+      
+      <div class="sort-container">
+        <label for="sortSelect">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M3 4h13M3 8h9M3 12h7"></path>
+            <path d="M8 16h8M8 20h5"></path>
+          </svg>
+          Ordenar por:
+        </label>
+        <select id="sortSelect" class="sort-select">
+          <option value="relevance">Relevancia</option>
+          <option value="time_asc">⏱️ Más rápidas primero</option>
+          <option value="time_desc">⏱️ Más lentas primero</option>
+          <option value="popularity">⭐ Más populares</option>
+        </select>
+      </div>
+      
+      <div class="results-view-toggle">
+        <button id="gridView" class="view-btn active" aria-label="Vista de cuadrícula">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+          </svg>
+        </button>
+        <button id="listView" class="view-btn" aria-label="Vista de lista">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <div id="loadingIndicator" class="loading-indicator hidden">
+      <div class="spinner"></div>
+      <span>Buscando...</span>
+    </div>
+    
+    <div id="noResults" class="no-results hidden">
+      <p>No se encontraron recetas para "<span class="search-term"></span>"</p>
+      <p>Intenta con términos más generales o diferentes ingredientes</p>
+    </div>
+    
+    <!-- Results container -->
+    <div id="results" class="results-grid" aria-live="polite"></div>
+  </main>
+
+  <div id="injectedFooter"></div>
+
+  <!-- Scripts en orden correcto -->
+  <script src="config/appConfig.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/services/localStorageService.js"></script>
+  <script src="js/ui/recipeCard.js"></script>
+  <script src="js/controllers/searchController.js"></script>
+  <script src="js/ui/searchUI.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('🚀 Iniciando aplicación con Spoonacular API...');
+      
+      // Montar header y footer
+      if (document.getElementById('injectedHeader')) {
+        document.getElementById('injectedHeader').innerHTML = `
+          <header class="site-header">
+            <div class="container">
+              <h1>Recetario Universitario</h1>
+              <nav>
+                <a href="index.html">Inicio</a>
+                <a href="favorites.html">Favoritos</a>
+              </nav>
+            </div>
+          </header>
+        `;
+      }
+      
+      if (document.getElementById('injectedFooter')) {
+        document.getElementById('injectedFooter').innerHTML = `
+          <footer class="site-footer">
+            <div class="container">
+              <p>Tarea universitaria - Sistema de Recetas</p>
+              <p>© ${new Date().getFullYear()} - Datos proporcionados por Spoonacular API</p>
+            </div>
+          </footer>
+        `;
+      }
+      
+      // Inicializar búsqueda
+      if (typeof SearchUI !== 'undefined') {
+        SearchUI.init();
+      }
+    });
+  </script>
+</body>
+</html>

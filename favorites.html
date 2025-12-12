@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mis Favoritos — Recetario</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/favorites.css">
+</head>
+<body>
+  <div id="injectedHeader"></div>
+
+  <main class="favorites-page">
+    <div class="favorites-controls">
+      <h1 class="page-title">❤️ Mis Recetas Favoritas</h1>
+      <div class="favorites-actions">
+        <span class="favorites-count" id="favoritesCount">0</span>
+        <button id="clearAllFavorites" class="clear-favorites">Limpiar todos</button>
+      </div>
+    </div>
+    <p class="subtitle">Recetas que has guardado para consultar más tarde</p>
+    
+    <div id="favoritesContainer" class="results-grid">
+      <!-- Las recetas favoritas se cargarán aquí -->
+    </div>
+  </main>
+
+  <div id="injectedFooter"></div>
+
+  <!-- Scripts en orden correcto -->
+  <script src="config/appConfig.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/services/localStorageService.js"></script>
+  <script src="js/ui/recipeCard.js"></script>
+  <script src="js/controllers/favoritesController.js"></script>
+  
+  <script>
+    // Inicialización simple pero robusta
+    document.addEventListener('DOMContentLoaded', function() {
+      // Montar header y footer simples
+      if (document.getElementById('injectedHeader')) {
+        document.getElementById('injectedHeader').innerHTML = `
+          <header class="site-header">
+            <div class="container">
+              <h1>Recetario Universitario</h1>
+              <nav>
+                <a href="index.html">Inicio</a>
+                <a href="favorites.html" class="active">Favoritos</a>
+              </nav>
+            </div>
+          </header>
+        `;
+      }
+      
+      if (document.getElementById('injectedFooter')) {
+        document.getElementById('injectedFooter').innerHTML = `
+          <footer class="site-footer">
+            <div class="container">
+              <p>Tarea universitaria - Sistema de Recetas</p>
+              <p>© ${new Date().getFullYear()} - Datos proporcionados por Spoonacular API</p>
+            </div>
+          </footer>
+        `;
+      }
+      
+      // Botón de limpiar todos los favoritos
+      document.getElementById('clearAllFavorites')?.addEventListener('click', () => {
+        if (confirm('¿Estás seguro de que quieres eliminar todos tus favoritos?')) {
+          localStorage.setItem('recetas_favoritas', '[]');
+          if (typeof window.FavoritesController !== 'undefined') {
+            window.FavoritesController.init({
+              containerSelector: '#favoritesContainer'
+            });
+          }
+        }
+      });
+      
+      // Inicializar controlador de favoritos
+      if (typeof window.FavoritesController !== 'undefined') {
+        FavoritesController.init({
+          containerSelector: '#favoritesContainer'
+        });
+        
+        // Actualizar contador inicialmente
+        const updateFavoritesCount = () => {
+          const count = window.LocalStorageService?.getFavorites().length || 0;
+          document.getElementById('favoritesCount').textContent = count;
+        };
+        
+        updateFavoritesCount();
+        
+        // Escuchar cambios en favoritos
+        document.addEventListener('favoriteUpdated', updateFavoritesCount);
+      }
+    });
+  </script>
+</body>
+</html>

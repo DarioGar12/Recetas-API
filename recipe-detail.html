@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Receta — Detalle</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/recipe-detail.css">
+</head>
+<body>
+  <div id="injectedHeader"></div>
+
+  <main class="container">
+    <div id="recipeContainer" aria-live="polite">
+      <div class="loading-detail">
+        <div class="spinner"></div>
+        <p>Cargando receta...</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="injectedFooter"></div>
+
+  <script src="config/appConfig.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/services/localStorageService.js"></script>
+  <script src="js/controllers/recipeController.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (document.getElementById('injectedHeader')) {
+        document.getElementById('injectedHeader').innerHTML = `
+          <header class="site-header">
+            <div class="container">
+              <h1>Recetario Universitario</h1>
+              <nav>
+                <a href="index.html">Inicio</a>
+                <a href="favorites.html">Favoritos</a>
+              </nav>
+            </div>
+          </header>
+        `;
+      }
+      
+      if (document.getElementById('injectedFooter')) {
+        document.getElementById('injectedFooter').innerHTML = `
+          <footer class="site-footer">
+            <div class="container">
+              <p>Sistema de Recetas</p>
+              <p>© ${new Date().getFullYear()} - Datos proporcionados por Spoonacular API</p>
+            </div>
+          </footer>
+        `;
+      }
+      
+      // Inicializar controlador de receta
+      if (typeof RecipeController !== 'undefined') {
+        RecipeController.initFromQuery();
+      }
+    });
+  </script>
+</body>
+</html>
